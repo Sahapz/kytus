@@ -1,0 +1,37 @@
+{
+  "averages": {
+    "95": {
+      "label": "95 bensiin",
+      "price": 1.867
+    },
+    "98": {
+      "label": "98 bensiin",
+      "price": 1.899
+    },
+    "diesel": {
+      "label": "Diisel",
+      "price": 2.047
+    }
+  },
+  "cheapest": {
+    "city": "Tallinn",
+    "station": "Neste Peetri",
+    "address": "Veesaare tee 2",
+    "prices": {
+      "95": {
+        "price": 1.564,
+        "updated": "3 h tagasi"
+      },
+      "98": {
+        "price": 1.624,
+        "updated": "3 h tagasi"
+      },
+      "diesel": {
+        "price": 1.739,
+        "updated": "3 h tagasi"
+      }
+    }
+  },
+  "sourceUrl": "https://xn--ktusehind-q9a.ee/",
+  "updatedAt": "2026-12-15T12:42:15.641Z"
+}

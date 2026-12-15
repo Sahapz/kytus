@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="et">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütusehinna kalkulaator</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <main class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-16">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Sõidukulu kalkulaator</h1>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400 sm:text-base">
+                Arvuta sõidu kütusekulu Eesti keskmiste kütusehindade põhjal.
+            </p>
+        </header>
+
+        <div class="grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+            <section
+                class="rounded-3xl border border-indigo-400/20 bg-slate-900 p-5 shadow-2xl shadow-indigo-950/30 sm:p-7"
+                aria-labelledby="calculator-heading">
+                <div class="mb-6">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300">Reisi hinnang</p>
+                    <h2 id="calculator-heading" class="mt-2 text-2xl font-semibold text-white">Arvuta kütusekulu</h2>
+                    <p class="mt-2 text-sm text-slate-400">Lisa auto kütusekulu ja sõidu pikkus.</p>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label for="fuelType" class="mb-2 block text-sm font-medium text-slate-300">Kütuse tüüp</label>
+                        <select id="fuelType"
+                            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30">
+                            <option value="95">95 bensiin</option>
+                            <option value="98">98 bensiin</option>
+                            <option value="diesel">Diisel</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="consumption" class="mb-2 block text-sm font-medium text-slate-300">
+                            Keskmine kütusekulu <span class="text-slate-500">(l/100 km)</span>
+                        </label>
+                        <input id="consumption" type="number" min="0" step="any" placeholder="Näiteks 7,5"
+                            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30">
+                    </div>
+
+                    <div>
+                        <label for="distance" class="mb-2 block text-sm font-medium text-slate-300">
+                            Sõidu pikkus <span class="text-slate-500">(km)</span>
+                        </label>
+                        <input id="distance" type="number" min="0" step="any" placeholder="Näiteks 120"
+                            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30">
+                    </div>
+
+                    <button id="calculate" type="button"
+                        class="w-full rounded-xl bg-indigo-500 px-5 py-3.5 font-semibold text-white shadow-lg shadow-indigo-950/50 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-wait disabled:opacity-60">
+                        Arvuta sõidu hind
+                    </button>
+
+                    <div class="rounded-2xl border border-indigo-400/20 bg-indigo-500/10 p-4 sm:p-5">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Hinnanguline
+                            kütusekulu</p>
+                        <p id="result" class="mt-2 text-base font-medium leading-7 text-slate-100" role="status"
+                            aria-live="polite">Sisesta andmed ja arvuta sõidu hind.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="space-y-6">
+                <section class="rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-xl shadow-black/20 sm:p-6"
+                    aria-labelledby="average-heading">
+                    <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300">Eesti keskmine
+                            </p>
+                            <h2 id="average-heading" class="mt-1 text-xl font-semibold text-white">Kütusehinnad</h2>
+                        </div>
+                        <p id="averageStatus" class="text-xs text-slate-500" role="status" aria-live="polite">
+                            Laen hindu...
+                        </p>
+                    </div>
+                    <dl class="grid grid-cols-3 gap-3 text-center">
+                        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3 sm:p-4">
+                            <dt class="text-xs text-slate-400 sm:text-sm">95 bensiin</dt>
+                            <dd id="average95" class="mt-2 text-lg font-semibold text-indigo-200">—</dd>
+                        </div>
+                        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3 sm:p-4">
+                            <dt class="text-xs text-slate-400 sm:text-sm">98 bensiin</dt>
+                            <dd id="average98" class="mt-2 text-lg font-semibold text-indigo-200">—</dd>
+                        </div>
+                        <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3 sm:p-4">
+                            <dt class="text-xs text-slate-400 sm:text-sm">Diisel</dt>
+                            <dd id="averageDiesel" class="mt-2 text-lg font-semibold text-indigo-200">—</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="rounded-3xl border border-slate-800 bg-slate-900 p-5 shadow-xl shadow-black/20 sm:p-6"
+                    aria-labelledby="cheapest-heading">
+                    <div class="mb-4">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300">Hinnavõrdlus</p>
+                        <h2 id="cheapest-heading" class="mt-1 text-xl font-semibold text-white">Odavaim tankla praegu
+                        </h2>
+                        <p id="cheapestStatus" class="mt-2 text-sm text-slate-400" role="status" aria-live="polite">
+                            Laen tankla andmeid...
+                        </p>
+                    </div>
+                    <div id="cheapestDetails" hidden>
+                        <div class="mb-4 rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+                            <p id="cheapestStation" class="text-lg font-semibold text-white"></p>
+                            <p id="cheapestAddress" class="mt-1 text-sm text-slate-300"></p>
+                            <p id="cheapestCity" class="mt-1 text-xs font-medium text-indigo-300"></p>
+                        </div>
+                        <dl class="grid grid-cols-3 gap-3 text-center">
+                            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+                                <dt class="text-xs text-slate-400">95 bensiin</dt>
+                                <dd id="cheapest95" class="mt-2 font-semibold text-indigo-200">—</dd>
+                                <dd id="cheapest95Updated" class="mt-1 text-xs text-slate-500"></dd>
+                            </div>
+                            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+                                <dt class="text-xs text-slate-400">98 bensiin</dt>
+                                <dd id="cheapest98" class="mt-2 font-semibold text-indigo-200">—</dd>
+                                <dd id="cheapest98Updated" class="mt-1 text-xs text-slate-500"></dd>
+                            </div>
+                            <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-3">
+                                <dt class="text-xs text-slate-400">Diisel</dt>
+                                <dd id="cheapestDiesel" class="mt-2 font-semibold text-indigo-200">—</dd>
+                                <dd id="cheapestDieselUpdated" class="mt-1 text-xs text-slate-500"></dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <a id="fuelSource" href="https://xn--ktusehind-q9a.ee/" target="_blank" rel="noopener noreferrer"
+                        class="mt-4 inline-block text-sm font-medium text-indigo-300 transition hover:text-indigo-200 hover:underline">
+                        Andmeallikas: kütusehind.ee
+                    </a>
+                </section>
+            </div>
+        </div>
+
+        <footer class="mt-10 text-center text-sm text-slate-500">
+            Kütuseandmed on pärit
+            <a href="https://xn--ktusehind-q9a.ee/"
+                class="text-indigo-300 hover:text-indigo-200 hover:underline">kütusehind.ee</a>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
